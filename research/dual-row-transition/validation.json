@@ -1,0 +1,71 @@
+{
+  "schema": "dual-row-transition-validation-v1",
+  "observed_at_utc": "2026-11-30T01:01:51.547283+00:00",
+  "source_base": "258ef88c1fa79f57cefc256f34dd3525d33bb094",
+  "classical_review": "two_independent_AI_mathematical_reviews_accepted_with_applied_clarifications",
+  "source_checks": {
+    "json_valid": true,
+    "relative_markdown_links_exist": true,
+    "candidate_forbidden_construct_matches": [],
+    "candidate_theorem_count": 3,
+    "git_diff_check_passed": true,
+    "publication_diff_has_no_workflow_changes": true
+  },
+  "files": {
+    "ClippedFourierRow.lean": {
+      "bytes": 2663,
+      "sha256": "c7bfceb50f9b374a54773552fe26897d1749053aac45fc2f1cdab27ee5e5e010"
+    },
+    "FORMALIZATION.md": {
+      "bytes": 6697,
+      "sha256": "dc074d31ea10626049d2aabe62d1f1c13604832b35f0cbba6fc5a0f9a7d07e03"
+    },
+    "README.md": {
+      "bytes": 15653,
+      "sha256": "38e70c5b243da5f98d47106b1ee222959f0a16093e1d4e9a432029c72fe240b9"
+    },
+    "REVIEW.md": {
+      "bytes": 3411,
+      "sha256": "958257b968dbdd731f7882c7d54cdd0ff8bb177a19dee419ba8738a9f59e611b"
+    },
+    "SPEC.md": {
+      "bytes": 6997,
+      "sha256": "af26a02210f7cd20cc997c88585d194bf8bd2b111bf24dae6ba8ede73867f1f9"
+    },
+    "sources.json": {
+      "bytes": 2554,
+      "sha256": "10b3e28293e7a95138fe2943ba9c2d844956945c1da29efb91cff3787d882cc6"
+    },
+    "verification-plan.json": {
+      "bytes": 1749,
+      "sha256": "f66b3ec15df79bd0bdaa840e74e34b6676649b645d58407a4c5911fbdcd85c4e"
+    }
+  },
+  "native_execution_context": {
+    "state": "operator_context_required",
+    "observed_at_utc": "2026-11-30T00:53:08.746272+00:00",
+    "preflight_exit_code": 78,
+    "manager_observed": false,
+    "read_only": true,
+    "execution_submitted": false,
+    "services_changed": false,
+    "scope": "existing native activation packet; not a proof check for this contribution"
+  },
+  "lean_compile": {
+    "status": "not_run",
+    "reason": "required_native_manager_context_unobserved"
+  },
+  "axiom_audit": {
+    "status": "not_run"
+  },
+  "repository_full_build": {
+    "status": "not_run"
+  },
+  "mathematical_limits": [
+    "local transition only",
+    "conditional nuclear estimate",
+    "no exterior vanishing",
+    "no RH/GRH proof"
+  ],
+  "publication_base": "9c791d74a81f1191d900e6d96f1270acee9b033e"
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "dual-row-transition-verification-plan-v1",
+  "state": "specified_not_submitted",
+  "upstream_base": "258ef88c1fa79f57cefc256f34dd3525d33bb094",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "candidate": {
+    "path": "research/dual-row-transition/ClippedFourierRow.lean",
+    "sha256": "c7bfceb50f9b374a54773552fe26897d1749053aac45fc2f1cdab27ee5e5e010"
+  },
+  "compile_argv": [
+    "lake",
+    "lean",
+    "research/dual-row-transition/ClippedFourierRow.lean"
+  ],
+  "execution_requirement": "Run through the approved supervised Argonaut Insula proof lane after freezing an independent input packet; this argv is not authorization for host execution.",
+  "repository_options": "Use unchanged lakefile.toml options, including autoImplicit=false.",
+  "axiom_audit": {
+    "strategy": "In the frozen job, copy the exact candidate bytes to an ignored audit file and append these literal commands; compile that combined file with lake lean and verify the copied prefix hash.",
+    "commands": [
+      "#print axioms RiemannMasullo.integrable_mul_fourierClip",
+      "#print axioms RiemannMasullo.norm_fourierInv_mul_clip_le",
+      "#print axioms RiemannMasullo.norm_fourierInv_real_clip_le"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "required_receipt": [
+    "candidate_sha256",
+    "frozen_dependency_identity",
+    "compiler_argv",
+    "compiler_exit_code",
+    "diagnostics",
+    "declaration_signatures",
+    "transitive_axiom_output"
+  ],
+  "compiler_executed": false,
+  "axiom_audit_executed": false,
+  "full_build_executed": false,
+  "publication_base": "9c791d74a81f1191d900e6d96f1270acee9b033e"
+}

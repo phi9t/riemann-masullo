@@ -1,0 +1,54 @@
+{
+  "base_commit": "258ef88c1fa79f57cefc256f34dd3525d33bb094",
+  "source_scope": "Primary mathematical comments and exact repository snapshots; existing results remain attributed.",
+  "sources": [
+    {
+      "id": "phi9t-window",
+      "url": "https://github.com/mccorvie/riemann-masullo/issues/7353#issuecomment-7166219636",
+      "role": "Existing lower-window two-leg trace estimate"
+    },
+    {
+      "id": "dual-row",
+      "url": "https://github.com/mccorvie/riemann-masullo/issues/7353#issuecomment-7240174535",
+      "role": "Actual rational dual rows, canonical centered pairing, exact signed discrepancy; classical input"
+    },
+    {
+      "id": "fixed-width-edges",
+      "url": "https://github.com/mccorvie/riemann-masullo/issues/7353#issuecomment-7240228496",
+      "role": "Prior qualitative local-tail argument, global edge formula, reciprocal-zeta bound"
+    },
+    {
+      "id": "tightness",
+      "url": "https://github.com/mccorvie/riemann-masullo/issues/7353#issuecomment-7261536114",
+      "role": "Actual-factor HS tightness and width-transfer obligations"
+    },
+    {
+      "id": "smooth-cutoffs",
+      "url": "https://github.com/mrshu/riemann-masullo/blob/f3299294b8ec02a06361b21b0ec29bc9935059ec/RiemannMasullo/Ch12_TraceGeometric/Sec4_ConcreteCofinalAnnularFamily.lean",
+      "commit": "f3299294b8ec02a06361b21b0ec29bc9935059ec",
+      "role": "Exact epsilon, square-root path, probability-law support"
+    },
+    {
+      "id": "mask-variation",
+      "url": "https://github.com/mccorvie/riemann-masullo/issues/7354#issuecomment-7239677764",
+      "role": "Actual logarithmic masks, plateaux, bounded variation"
+    },
+    {
+      "id": "fixed-input-lift",
+      "url": "https://github.com/amilcodes/riemann-masullo/blob/336ae66fbce3752dc6cb1cc6ed811cc802c931c7/RiemannMasullo/Ch12_TraceGeometric/Sec3_CriticalWindowTrace.lean",
+      "commit": "336ae66fbce3752dc6cb1cc6ed811cc802c931c7",
+      "role": "Existing trace-class lift; not part of new contribution"
+    },
+    {
+      "id": "jet-exhaustion",
+      "url": "https://github.com/amilcodes/riemann-masullo/blob/336ae66fbce3752dc6cb1cc6ed811cc802c931c7/RiemannMasullo/Ch12_TraceGeometric/Sec3_ExteriorJetExhaustion.lean",
+      "commit": "336ae66fbce3752dc6cb1cc6ed811cc802c931c7",
+      "role": "Existing fixed-input uniform mask exhaustion"
+    },
+    {
+      "id": "sharp-window",
+      "url": "https://github.com/mccorvie/riemann-masullo/issues/7353#issuecomment-7221408045",
+      "role": "Sharp unrestricted/normal constants and scope limitations"
+    }
+  ]
+}
