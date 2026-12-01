@@ -1,0 +1,320 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp coprime dilation sums with spatial and reflected frequency cutoffs}}
+\usepackage{enumitem}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Sone}{\mathfrak S_1}
+\newcommand{\Stwo}{\mathfrak S_2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\setlength{\parskip}{2pt}
+\setlist{nosep}
+\title{Sharp coprime dilation sums with spatial and reflected frequency cutoffs}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.4em}
+\begin{abstract}
+We study a polar-corrected, sharply truncated sum of rational dilations with primes up to \(Y\) removed. The limiting convolution kernel is a polar-free rational theta column. When \(\log M\ge D\sqrt Y\), the error in replacing the sum by its finite-Euler-product limit is exponentially small in \(\sqrt Y/\log Y\) in trace norm between two physical masks of polynomially growing log aperture. A second estimate places a spatial cutoff before evaluation at the right-hand zeta zeros. It controls all the zero moments, with their multiplicities, in a fixed asymmetric weighted Hilbert space. Its proof uses scalar Mellin inversion into a trace ideal and requires only compact smooth probes. The reflected radius law has bounded variation, which permits both masks on unsmoothed input and gives the all-right-jet estimate at log aperture of order \(Y^{3/4}\). For a primorial and a single critical-line row, a smaller logarithmic aperture produces an explicit oscillating contribution from the first surviving primes. The local-to-global trace comparison motivating these estimates remains open.
+\end{abstract}
+
+\section{The corrected dilation sum}
+
+Work in the rational principal radial log coordinate \(t\in\R\). Write \(\tau_u f(t)=f(t+u)\) and \(C_k f(t)=\int k(v)f(t-v)\dd v\). Fix \(k_0\in C_c^\infty(\R)\), write \(k=(\partial+1/2)k_0\), and let \(k_L(v)=k(v-L)\), with the same convention for \(k_{0,L}\). With \(K_0(z)=\int e^{zv}k_0(v)\dd v\) and \(K(z)=\int e^{zv}k(v)\dd v\), integration by parts gives \(K(z)=(1/2-z)K_0(z)\). The opposite polar moment can also be imposed by taking \(k_0=(\partial-1/2)g\). All constants below may depend on the fixed test.
+
+Let \(Y>e^8\), \(Q\) be any squarefree positive integer supported on primes at most \(Y\), \(d_Q=\prod_{p\mid Q}(1-1/p)\), and \(M\ge1\) be real. We use the inclusive sharp cutoff
+\begin{equation}
+ B_M=\sum_{\substack{n\le M\\(n,Q)=1}}n^{-1/2}\tau_{\log n}C_{k_L}
+       -d_Q\sqrt M\,\tau_{\log M} C_{k_{0,L}} .                    \label{B}
+\end{equation}
+Under the bilateral transform \(\ell_z(f)=\int e^{zt}f(t)\dd t\), its multiplier is \(e^{zL}K(z)H_M(q)\), where \(q=1/2+z\) and
+\[
+ H_M(q)=\sum_{\substack{n\le M\\(n,Q)=1}}n^{-q}
+                -d_Q\,\frac{M^{1-q}}{1-q},\qquad
+ L_Q(q)=\zeta(q)\prod_{p\mid Q}(1-p^{-q}).
+\]
+Products with \(K\) at \(q=1\) are evaluated by continuity. The continuum term in \eqref{B} has the displayed sign for this orientation of \(\tau\).
+
+Put \(h=\log Y,\ \delta=1/h\) and \(A_Y=\sqrt Y/h\). We first establish three estimates. First, both physical masks admit replacement of \(B_M\) by the flat multiplier with symbol \(e^{i\xi L}K(i\xi)L_Q(1/2+i\xi)\). Second, an expanding spatial mask followed by projection onto every right-hand zero moment gives a small operator between two specified Hilbert spaces. Third, bounded variation of the reflected radius law permits both masks before projection on the full input space, for all critical-line jets at log aperture of order \(\sqrt Y\) and all right-hand jets at order \(Y^{3/4}\). At a smaller spatial aperture one moment has a computable oscillating term. These assertions address different parts of the comparison in \cite{gap,ledger}. They use the original ordering of the masks whenever both masks occur.
+
+\section{A uniform estimate at a sharp endpoint}
+
+\begin{lemma}\label{scalar}
+If \(1/2-2\delta\le\sigma=\re q\le1\), then, including the removable value of the difference at \(q=1\),
+\[
+ |H_M(q)-L_Q(q)|\le C(1+|\im q|)\delta^{-1} M^{-\delta}
+                   \prod_{p\mid Q}(1+p^{-\sigma+\delta}).
+\]
+The product is at most \(\exp(C A_Y)\), uniformly for sufficiently large \(Y\). On the same strip
+\[
+ |(1-q)L_Q(q)|\le C(1+|\im q|)^2\exp(C A_Y).
+\]
+\end{lemma}
+
+\begin{proof}
+For \(x>0\) put \(E(x,q)=\sum_{n\le x}n^{-q}-x^{1-q}/(1-q)-\zeta(q)\).
+For \(x\ge1\), subtract the tail integral from the tail sum, initially in \(\sigma>1\). The endpoint discrepancy is at most \(x^{-\sigma}\); the integral of the absolute first derivative is \(|q|x^{-\sigma}/\sigma\). Integration against the bounded fractional-part function continues this identity to \(\sigma>0\), preserving the right-closed endpoint also at integers \cite{dlmf}. For \(x<1\) use
+\[
+ E(x,q)=\frac{x^{1-q}-1}{q-1}-\left(\zeta(q)-\frac1{q-1}\right).
+\]
+The first term is bounded by \(\log(1/x)\) for \(\sigma\le1\) by integrating the exponential along the real log segment. Applying the first bound at \(x=1\) controls the second term by \(C(1+|\im q|)\) uniformly for \(1/4\le\sigma\le1\). Since \(\delta\le\sigma\) for large \(Y\), both estimates give
+\[
+ |E(x,q)|\le C(1+|\im q|)\delta^{-1}x^{-\delta}.
+\]
+The pole cancels in this difference. Finite M\"obius inversion gives the exact equality
+\[
+ H_M(q)-L_Q(q)=\sum_{d\mid Q}\mu(d)d^{-q}E(M/d,q).
+\]
+Here \(\sum_{d\mid Q}\mu(d)/d=d_Q\) produces the continuum coefficient even when \(d>M\). Taking absolute values proves the first bound. By partial summation from Chebyshev's \(\pi(x)\ll x/\log x\), \(\sum_{p\le Y}p^{-1/2+3\delta}\ll Y^{1/2+3\delta}/\log Y=e^3 A_Y\) for large \(Y\). This proves the product bound. The pole-subtracted zeta estimate above and the same prime product prove the last assertion.
+\end{proof}
+
+\section{Replacement between the two physical masks}
+
+On \(F=L^2(\dd t)\) use the unitary Fourier transform with kernel \(e^{i\xi t}/\sqrt{2\pi}\), and write \(T_m\) for its multiplier with symbol \(m\). Let \(B_\infty=T_{b_\infty}\), \(b_\infty(\xi)=e^{i\xi L}K(i\xi)L_Q(1/2+i\xi)\). Let \(U\) be a unitary Fourier multiplier. In the selected rational chart the order-zero reflected Tate isometry has precisely this form \cite{flat}. Denote multiplication by \(a\) by \(M_a\).
+
+For a function \(a\) write \(\mathcal A(a)=\sum_{j\in\mathbb Z}\norm{a}_{L^2([j,j+1))}\). This norm accommodates the compact spatial annulus. The reflected frequency profile can be one on an infinite half-line.
+\begin{theorem}\label{two}
+For \(\mathcal A(\rho)<\infty\), bounded \(\rho,\gamma\), and \emph{all} real \(L\),
+\[
+ \norm{M_\rho(B_M-B_\infty)U^*M_\gamma U}_{\Sone(F)}
+ \le C\mathcal A(\rho)\norm{\gamma}_\infty\,\delta^{-1}M^{-\delta}e^{C A_Y}.
+\]
+In particular, for \(\log M\ge D\sqrt Y\) with \(D\) sufficiently large this is
+\(O(\mathcal A(\rho)\norm{\gamma}_\infty e^{-c A_Y})\). The estimate holds for every bounded input operator with its operator norm in place of \(\norm\gamma_\infty\).
+\end{theorem}
+\begin{proof}
+The flat symbol difference \(m\) has \(\mathcal A(m)\le C\delta^{-1}M^{-\delta}e^{C A_Y}\) by Lemma~\ref{scalar}, rapid Fourier decay of \(k\) and \(|e^{i\xi L}|=1\). We use the one-dimensional cell argument for the Birman--Solomyak trace-ideal estimate \cite{simon}. In mixed position and frequency coordinates the kernel of \(M_\rho T_m\) is \((2\pi)^{-1/2}\rho(t)e^{-it\xi}m(\xi)\). On \([j,j+1)\times[l,l+1)\) factor out the separate phases and expand \(e^{-i(t-j)(\xi-l)}\) in its power series. Term \(n\) has rank at most one and nuclear norm at most \((2\pi)^{-1/2}\norm{\rho}_{L^2[j,j+1)}\norm{m}_{L^2[l,l+1)}/n!\). Summing terms and cells gives the bound \(e(2\pi)^{-1/2}\mathcal A(\rho)\mathcal A(m)\); convergence in trace norm identifies the original kernel by restriction to finite rectangles. Composition with \(U^*M_\gamma U\) on the right proves the assertion. The proof requires no decay or smoothness of the reflected mask.
+\end{proof}
+
+If \(\rho\) is supported in \([-A,A]\), the bounded output lift from \(F\) to \(W_s=L^2(\av{t}^s\dd t)\), \(\av{t}=(1+t^2)^{1/2}\), costs at most \(\av{A}^{s/2}\). The reverse inclusion has norm at most one for \(s\ge0\). Compressing this transported difference by the actual \(W_s\)-orthogonal local polar-free projection also has norm cost at most one. Thus the estimate survives polynomially growing apertures and mask norms. It replaces an arithmetic multiplier once that multiplier occurs between the two masks. A concrete signed identity follows for a local stage whose radial test is \(k_L\). Write
+\[
+ \mathcal T(A)=\operatorname{Tr}_{W_s}\!\left(Q_{\rm loc}
+      [M_\rho A U^*M_\gamma U]_{W_s} Q_{\rm loc}\right),
+\]
+where brackets denote the compact output lift and same-representative input inclusion. By isolating the \(n=1\) term in \eqref{B}, one obtains
+\begin{align*}
+ \mathcal T(C_{k_L})={}&\mathcal T(B_\infty)
+ -\!\!\sum_{\substack{1<n\le M\\(n,Q)=1}}\!\!n^{-1/2}
+             \mathcal T(\tau_{\log n}C_{k_L})\\
+ &+d_Q\sqrt M\,\mathcal T(\tau_{\log M}C_{k_{0,L}})+\mathcal E .
+\end{align*}
+Here \(|\mathcal E|\le C\av{A}^{s/2}\mathcal A(\rho)\norm{\gamma}_\infty\delta^{-1}M^{-\delta}e^{C A_Y}\). Each individual trace exists by the same cell estimate. This inserts the arithmetic completion into the selected local trace with explicit signs and an error estimate. The translated traces and the continuum return still require joint comparison with the global spectral and polar terms in \cite{gap,local}.
+
+\begin{lemma}[The limiting kernel is a theta column]\label{theta}
+For fixed \(Q,L\), \(B_\infty=C_{h_Q}\) with
+\[
+ h_Q(t)=\sum_{\substack{n\ge1\\(n,Q)=1}}n^{-1/2} k_L(t+\log n).
+\]
+The sum is locally finite. Its kernel is the rational theta column of an explicit polar-free adelic Schwartz--Bruhat test. Convolution by \(h_Q\) maps the wide space \(H\) defined below into its closed global theta space.
+\end{lemma}
+\begin{proof}
+On \(x\in\R^\times\) take the even archimedean test \(a_\infty(x)=\tfrac12 |x|^{-1/2}k_L(\log|x|)\), extended by zero at the origin. At \(p\mid Q\) take \(\ind_{\mathbb Z_p^\times}\); at other finite places take \(\ind_{\mathbb Z_p}\). The product test vanishes at zero and has zero integral, since the real integral is \(e^{L/2}K(1/2)=0\). Evaluating the rational theta column at the idèle with positive real component \(e^t\) and unit finite components selects precisely the nonzero integers coprime to \(Q\). Pairing the two signs accounts for the factor \(1/2\). Multiplication by \(e^{t/2}\) now gives the displayed sum.
+
+Alternatively \(h_Q=\sum_{d\mid Q}\mu(d)d^{-1/2}\tau_{\log d}h_1\). The Poisson formula for \(a_\infty\) shows that \(h_1\) decays faster than \(e^{Nt}\) at \(-\infty\) for each fixed \(N>0\), since its zero Fourier mode vanishes. It vanishes for all sufficiently large positive \(t\). Thus \(h_Q\) is integrable with every fixed exponential weight. The distribution kernels of \(B_M\) agree with \(h_Q\) on each compact interval for all sufficiently large \(M\): the sharp finite sum has stabilized there and the translated return kernel has left the interval. Their Fourier symbols converge in \(L^1\) to \(b_\infty\) by Lemma~\ref{scalar}. This identifies the flat limiting multiplier. Weighted Young's inequality (or the translation bound on \(H\)) gives bounded convolution on \(H\) for fixed \(Q,L\). For compact smooth input \(f\), \(h_Q*f=\int f(v)\tau_{-v}h_Q\dd v\) belongs to the wide closed span of translated theta columns. Density gives the claim for all \(f\in H\). No uniform wide operator norm in \(Q\) is needed for this identification.
+\end{proof}
+
+\section{A spatially gated estimate for all right-hand zero moments}
+
+Fix \(s\ge3\), put \(u_+=\max(t,0)\), \(u_-=\max(-t,0)\), and \(\psi(u)=u/\log(e+u)\). Let \(H=L^2(e^{|t|}\av{t}^{s}\dd t)\). Our output is the fixed space \(X=L^2(a^2\dd t)\) with
+\[
+ a(t)=\av{t}^{s/2}\exp\!\left(u_+/2-\psi(u_+)+\psi(u_-)/8\right).
+\]
+The inclusion \(J:H\to X\) is contractive. Every moment
+\(\ell_{z,j}(f)=\int t^j e^{zt}f(t)\dd t\) is continuous on \(X\) for \(0\le\re z<1/2\) and every fixed \(j\ge0\): Cauchy--Schwarz applies to \(t^je^{zt}/a(t)\) on both half-lines. Let \(\Pi_X\) be the orthogonal projection in \(X\) onto their closed Riesz span, selecting \(z=\rho-1/2\) for every nontrivial zeta zero with \(\re\rho\ge1/2\) and \(0\le j<\operatorname{ord}_\rho\zeta\).
+
+\begin{theorem}\label{outer}
+Fix \(C_L,C_R>0\). There exist \(D,c,C>0\) such that if \(|L|\le C_L\log Y\), \(\log M,T\ge D\sqrt Y\), and \(R\) is multiplication by any measurable function equal to one on \([-T,T]\) with \(\norm R_\infty\le C_R\), then
+\[
+           \norm{\Pi_X R J B_M}_{\Sone(H,X)}\le C e^{-c A_Y}.
+\]
+The Hilbert spaces and the set of zero moments in this estimate are independent of \(Y\). The rate permits bounded observations \(X\to H\) on the left and the resulting signed traces on \(H\).
+\end{theorem}
+
+\begin{proof}
+We construct a trace-class limit \(S_Q:H\to X\) before projecting. Split the output into positive and negative half-lines. On the respective pieces take \(x_+=1/2\) and \(x_-=-2\delta\), and set \(z=x_\pm+i\xi\). For a scalar multiplier \(b(z)\) use the rank-one integral
+\begin{equation}
+  \frac1{2\pi}\int_\R b(x_\pm+i\xi)
+   \big[\ind_{\{\pm t>0\}} e^{-(x_\pm+i\xi)t}\big]\otimes\ell_{x_\pm+i\xi}\dd\xi .
+                                                               \label{rankone}
+\end{equation}
+Here \(v\otimes\ell\) maps \(f\) to \(\ell(f)v\). The input functional has uniformly bounded \(H^*\)-norm even at \(x_+=1/2\), because \(s>1\). Both factors are norm-continuous in \(\xi\) by dominated convergence. On the positive half the output vector has norm bounded independently of \(Y\), since the remaining weight is \(\av{t}^{s/2}e^{-\psi(t)}\). On the negative half the remaining weight at \(t=-u\) is
+\[
+       \av{u}^{s/2}\exp\{-2\delta u+\psi(u)/8\}.
+\]
+For \(0\le u\le Y^{1/4}\) its exponential growth is at most \(e^{Y^{1/4}/8}\). For \(u\ge Y^{1/4}\), it is bounded by \(\exp(-3\delta u/2)\) times the polynomial. Hence the negative vector norm is \(\exp(o(A_Y))\), with constants uniform in \(\xi\). After restriction to \(|t|>T\), \(T\ge\sqrt Y\), the two norms are bounded respectively by
+\[
+ C_s e^{-\psi(T)/2},\qquad C_s\delta^{-C_s}e^{-\delta T}.
+\]
+For the first inequality factor \(e^{-\psi(T)/2}\) and integrate the remaining decaying weight on the full half-line. For the second absorb the polynomial in the integral of the remaining exponential.
+
+Use \eqref{rankone} first with \(b=e^{zL}K(z)H_M(1/2+z)\), summing the two halves. It represents \(J B_M\) by ordinary Fourier inversion of \(e^{x t}B_Mf(t)\). For example start with compact smooth input, for which \eqref{B} is compactly supported, and extend by density and the bounds just given. The multiplier equality at the pole follows by continuity. Define \(S_Q\) by the same two integrals with \(H_M\) replaced by \(L_Q\). All integrals converge in trace norm: \(K_0\) has rapid vertical decay uniformly on this bounded real strip, \(K(z)=(1-q)K_0(z)\), and Lemma~\ref{scalar} controls both multipliers. The translation factor costs at most \(Y^{C_L/2}\). This also shows directly, using the difference estimate, that
+\begin{align}
+ \norm{J B_M-S_Q}_{\Sone(H,X)}
+     &\le M^{-\delta}\exp(C_1 A_Y), \label{approx}\\
+ \norm{\ind_{|t|>T}S_Q}_{\Sone(H,X)}
+     &\le \exp(C_2 A_Y)
+                (e^{-\psi(T)/2}+e^{-\delta T}),\qquad T\ge\sqrt Y . \label{tail}
+\end{align}
+The polynomial factors in \(Y\), \(1/\delta\) and the transient negative-vector bound in \eqref{approx} have been absorbed for sufficiently large \(Y\). The operator \(S_Q\) includes the translated test; equation \eqref{approx} identifies it with the \(M\to\infty\) limit for each fixed \(Q,Y,L\). In flat space the same limit is \(B_\infty\), by Lemma~\ref{scalar} on \(x=0\) and Plancherel, so the two realizations agree as distributions on bounded intervals.
+
+For fixed \(Q\), \(H_M\to L_Q\) locally uniformly in \(0<\re q<1\), by the same finite divisor identity (use any smaller positive fixed exponent on each compact). The convergence includes derivatives. For \(f\in H\), \(\ell_z(B_M f)= e^{zL}K(z)H_M(1/2+z)\ell_z(f)\) throughout \(|\re z|<1/2\), with the corresponding derivative identity. At each selected site, this limit and its derivatives through order \(\operatorname{ord}_\rho\zeta-1\) vanish. Continuity of these moments on \(X\) and \eqref{approx} give \(\Pi_X S_Q=0\). Now
+\[
+ \Pi_X R J B_M=\Pi_X R(JB_M-S_Q)+\Pi_X(R-I)S_Q.
+\]
+Use \eqref{approx} and \eqref{tail}. For fixed \(D\), \(\psi(D\sqrt Y)/A_Y\to 2D\). Monotonicity of \(\psi\) and a sufficiently large \(D\) prove the result.
+\end{proof}
+
+For a fixed finite set of these jets, let \(P_F^H\) be their \emph{wide-metric} Riesz projection. It factors as \(P_F^H f=A_F\Pi_X J f\), where \(A_F:X\to H\) reconstructs the wide projection from the finite moment vector by the inverse wide Gram matrix. Distinct exponential-polynomial functionals are linearly independent, so that matrix is invertible. Applying this identity to \(R B_M\) proves the same trace-norm decay in \(H\) for every fixed finite return. The constant may depend on the chosen jets. An infinite-dimensional return in the original wide metric would require additional norm control.
+
+\section{Both masks on the square-root radius path}
+
+The one-sided support and bounded variation of the reflected radius law permit bounds on the \emph{gated operator itself}, after projection. For comparison with the selected rational chart take the standard additive character, unramified at every finite prime, with self-dual measures, the trivial angular character, \(S_f=\{p:p\mid Q\}\), and the real even component. The rational phase and its inverse are given in bilateral Mellin coordinates by the reciprocal pair
+\begin{equation}
+ m_Q(z)=\pi^{-z}\frac{\Gamma(1/4+z/2)}{\Gamma(1/4-z/2)}
+             \prod_{p\mid Q}\frac{1-p^{-1/2+z}}{1-p^{-1/2-z}},
+ \qquad m_Q(-z)=m_Q(z)^{-1}.                              \label{phase}
+\end{equation}
+With our positive-exponent Fourier convention \(U\) has symbol \(m_Q(-z)\) and \(U^*\) has symbol \(m_Q(z)\) at \(z=i\xi\). In upstream's negative-exponent convention \(z=-2\pi i\xi_{\rm up}\). To see the normalization, put \(\Gamma_{\R}(q)=\pi^{-q/2}\Gamma(q/2)\) and \(G_Q(q)=\Gamma_{\R}(q)\prod_{p\mid Q}(1-p^{-q})^{-1}\). The self-dual real Gaussian and the finite unit balls have zeta integrals \(\Gamma_{\R}(q)\) and \((1-p^{-q})^{-1}\) (finite multiplicative units of mass one). Their local functional equations give \(m_Q(z)=G_Q(q)/G_Q(1-q)\) with \(q=1/2+z\) \cite{flat,phase,ratio}. Consequently \(B_\infty U^*\) has the \emph{exact} flat symbol
+\[
+ e^{i\xi L}K(i\xi)L_Q(1/2-i\xi).
+\]
+Indeed \(G_Q(q)L_Q(q)=\Gamma_{\R}(q)\zeta(q)\) is invariant under \(q\mapsto1-q\) by the zeta functional equation \cite{fe}. This proves \(m_Q(z)L_Q(q)=L_Q(1-q)\) through zeros as well. In particular the multiplier remaining to the left of \(M_\gamma\) after the replacement in Theorem~\ref{two} is explicit.
+
+For \(T=\log\Lambda\), the physical masks on the square-root path obey, up to null sets,
+\begin{equation}
+ |\rho|,|\gamma|\le1,\quad
+ \rho=1\ (|t|\le T-1),\quad \rho=0\ (|t|>T),\quad
+ \gamma=1\ (t\ge -T/2+1).                                 \label{masks}
+\end{equation}
+Indeed the two radii are supported in \([\Lambda-\varepsilon,\Lambda]\) and \([\sqrt\Lambda-\varepsilon,\sqrt\Lambda]\), with \(\varepsilon=(1+\Lambda)^{-1}\). The spatial profile is the difference of the averaged cutoff and its inverse-radius cutoff. The reflected profile evaluates the frequency cutoff at \(e^{-t}\) \cite{radii}. These support and plateau properties hold for all large \(T\), including arbitrarily thin tapers. Moreover \(\gamma(t)\) is a probability average of translated half-line indicators. It is monotone and has total variation at most one by the defining formula \(\mathrm{avgCutoff}(\mu,r)=\mu([r,\infty))\).
+
+Put \(X_0=L^2(\av{t}^{s}e^{\psi(|t|)/4}\dd t)\), and let \(\Pi_0\) be its orthogonal projection onto the Riesz span of all critical-line zero jets with multiplicities. All these moments are continuous on \(X_0\).
+\begin{theorem}\label{both}
+Let \(D\) be sufficiently large, \(\log M\ge D\sqrt Y\), and \(|L|\le C_L\log Y\). Under \eqref{masks} and \(\operatorname{Var}(\gamma)\le1\), form
+\[
+                  Z=M_\rho B_M U^* M_\gamma U:H\longrightarrow F.
+\]
+Its compact output support gives realizations in \(X_0\) and \(X\). Uniformly in the radius laws,
+\begin{align*}
+ T\ge D\sqrt Y&\quad\Longrightarrow\quad
+        \norm{\Pi_0 Z}_{\Sone(H,X_0)}\le C e^{-c A_Y},\\
+ T\ge D Y^{3/4}&\quad\Longrightarrow\quad
+        \norm{\Pi_X Z}_{\Sone(H,X)}\le C e^{-c A_Y}.
+\end{align*}
+\end{theorem}
+\begin{proof}
+The exact decomposition is \(Z=M_\rho B_M+M_\rho B_M U^*(M_\gamma-I)U\), using the flat inclusion of \(H\). The first term after \(\Pi_X\) is controlled by Theorem~\ref{outer} with plateau radius \(T-1\), increasing \(D\) if needed. It has the same bound after \(\Pi_0\): the inclusion \(I:X\to X_0\) is bounded, and \(\Pi_0 I=\Pi_0 I\Pi_X\) since all the critical moments occur in the right set.
+
+Write \(b_M(z)=e^{zL}K(z)H_M(1/2+z)\). On \(\re z=0,1/4\) this symbol, times any fixed polynomial frequency weight, has cell norm \(\mathcal A\) at most \(\exp(C A_Y)\) by Lemma~\ref{scalar}. Write \(m_1,m_2\) for the symbols of \(U,U^*\). By Stirling's formula on the bounded real strip and \eqref{phase}, for \(|x|\le d\le1/4\),
+\[
+ |m_j(x+i\xi)|\le E_d\av{\xi}^{d},\qquad
+ E_d=C\exp\!\left(C\sum_{p\le Y}p^{-1/2+d}\right),\qquad j=1,2 .
+\]
+Thus \(E_\delta\le e^{C A_Y}\) and \(E_{1/4}\le e^{C Y^{3/4}/h}\), by Chebyshev and partial summation.
+
+We use the flat Sobolev norm \(\norm v_{H^{-d}}=\norm{\av{\xi}^{-d}\widehat v(\xi)}_2\), distinct from the weighted input space \(H\). Multiplication by any bounded function \(v\) of bounded variation has norm at most \(C(\norm v_\infty+\operatorname{Var}v)\) on \(H^{-d}\), uniformly for \(0\le d\le1/4\). This is a scalar case of the half-space multiplier theorem \cite{bv}; we include the uniform estimate. In Fourier coordinates multiplication by a half-line indicator is a fixed linear combination of the identity and the Hilbert transform, conjugated by modulation for the location of the endpoint. Partition the frequency line into \(|\xi|<1\) and the shells \(2^{j-1}\le|\xi|<2^j\), \(j\ge1\). The blocks between neighboring shells use the unweighted \(L^2\) Hilbert-transform bound and comparability of the weights. For shells with indices \(j,k\) separated by at least two, the kernel \(1/(\xi-\eta)\) gives unweighted Hilbert--Schmidt norm \(O(2^{-|j-k|/2})\) by their lengths and separation. Conjugation by \(\av{\xi}^{-d}\) costs at most \(C2^{d|j-k|}\). The resulting summable sequence of block bounds proves the assertion for a half-line. Modulation preserves the weighted Fourier norm. A function of bounded variation is a constant plus the Stieltjes integral of half-line indicators, giving the general bound. Equivalently one may first pair smooth inputs against smooth test functions and integrate the uniformly bounded half-line forms.
+
+Put \(F_T=T/2-1\). On the input side, shifting by \(-d\) gives
+\[
+ \norm{e^{-dy}U f}_{H^{-d}}\le E_d\norm{e^{-dy}f}_2
+        \le E_d\norm f_H .
+\]
+For compact smooth \(f\) this follows by shifting the inverse Fourier contour of \(m_1(z)\ell_z(f)\). There are no poles for \(|\re z|\le1/4\), and the transform of the input decays rapidly there. Density extends the identity as a distribution and gives the stated bound. For \(a\ge0\), the function
+\[
+ v(y)=e^{(a+d)(y+F_T)}(\gamma(y)-1)
+\]
+vanishes above \(-F_T\), and has supremum and total variation bounded by absolute constants. Indeed the exponential on the support is monotone from zero to one, and \(\gamma-1\) has bounded variation there. The preceding multiplier estimate yields
+\begin{equation}
+ \norm{e^{ay}(M_\gamma-I)U}_{H\to H^{-d}}\le C E_d e^{-(a+d)F_T}.
+                                                               \label{bvtail}
+\end{equation}
+For general \(f\) the left side agrees with the flat-space product as a distribution: approximate by compact smooth inputs, use the displayed bound in \(H^{-d}\) and use flat \(L^2\) convergence locally for the bounded mask. Thus the estimate requires no derivative of the input or of the sharp mask.
+
+For the output choose a weight \(A_{\rm out}\), including any desired half-line restriction. The shifted left factor, measured from \(H^{-d}\) to the weighted output, has trace norm bounded by
+\begin{equation}
+ C\mathcal A(A_{\rm out}\rho e^{-a\,\cdot})\,
+  \mathcal A\!\left(\av{\xi}^d b_M(a+i\xi)m_2(a+i\xi)\right).    \label{bvout}
+\end{equation}
+This is the cell estimate from Theorem~\ref{two} after the isometry \(H^{-d}\to F\) with symbol \(\av{\xi}^{-d}\). Conjugating \(B_M U^*\) by \(e^{at}\) supplies the symbol at \(a+i\xi\), as follows by shifting the convolution kernel. For fixed \(M,Q,L\), its transform is holomorphic and rapidly decreasing in the vertical direction throughout this strip. For \(g=(M_\gamma-I)Uf\), which is supported on \(y\le-F_T\), the shifted formula extends by truncating the input on the left. Both \(g\) and \(e^{a\cdot}g\) converge in flat \(L^2\) under truncation; the output weight is bounded on the finite spatial support. Equations \eqref{bvtail} and \eqref{bvout} therefore bound the trace norm of the second term in the original order.
+
+First take \((a,d)=(0,\delta)\) and \(A_{\rm out}(t)=\av{t}^{s/2}e^{\psi(|t|)/8}\). The symbol factor in \eqref{bvout} is at most \(e^{C A_Y}\). The spatial cell norm is at most \(C(1+T)^{1+s/2}e^{\psi(T)/8}\). For \(T\ge\sqrt Y\), \(\psi(T)/8\le T/(4h)\), whereas \eqref{bvtail} contributes \(e^{-(T/2-1)/h}\). Choosing \(D\) large absorbs the polynomial and arithmetic factors. This gives the assertion in \(X_0\) and the negative-output half in \(X\), whose weight there agrees with \(X_0\).
+
+For the positive-output half in \(X\), take \(a=d=1/4\). The two arithmetic costs together are at most \(\exp(CY^{3/4}/h)\). The spatial cell norm in \eqref{bvout} is at most
+\[
+ C(1+T)^{1+s/2}\exp(T/4-c_0\psi(T)).
+\]
+Indeed on \(0<t\le T/2\) the positive exponent is at most \(T/8\), while on \(T/2\le t\le T\) the taper supplies \(e^{-\psi(T/2)}\). The input factor in \eqref{bvtail} is \(e^{-F_T/2}\). Since \(F_T=T/2-1\), the linear \(T/4\) exponents cancel. The error is at most \(\exp(CY^{3/4}/h-c_1\psi(T))\) for some fixed \(c_1>0\). For \(T\ge D Y^{3/4}\) this proves the second assertion after increasing \(D\).
+\end{proof}
+
+The fixed finite-jet wide return following Theorem~\ref{outer} applies also to Theorem~\ref{both}. The full projected bounds refer to \(X_0\) and \(X\), respectively. They concern the auxiliary arithmetic operator in the physical ordering. The signed local trace identity following Theorem~\ref{two} records the other terms required when that operator is introduced.
+
+\section{An oscillating term at logarithmic aperture}
+
+Let \(Q=\prod_{p\le Y}p\), \(L=0\), and choose a nontrivial zero \(1/2+i\gamma\) on the critical line with \(\gamma\ne0\) \cite{hardy}. Its unnormalized wide Riesz row for \(\ell_{i\gamma}\) is
+\[
+ r(t)=e^{-i\gamma t-|t|}\av{t}^{-s},\qquad
+ N_s=\ell_{i\gamma}(r)=\int e^{-|t|}\av{t}^{-s}\dd t .
+\]
+Choose a smooth \(0\le b\le1\) equal to zero on \((-\infty,0]\) and one on \([1,\infty)\). Put \(R_T(t)=b(t+T)b(T-t)\) and \(\kappa_b=\int_0^\infty e^{-x}b(x)\dd x\). This aperture convention measures the outer edge of the smooth transition.
+
+\begin{theorem}\label{edge}
+Set \(T=h/2+(s+1)\log h+u\), where \(u\) ranges in a fixed compact set. Uniformly for \(\log M\ge D\sqrt Y\) with any fixed \(D>0\),
+\[
+ \ell_{i\gamma}(R_T B_M r)
+   =K(i\gamma) N_s+
+      \frac{2^s\kappa_b K(1+i\gamma)}{1/2+i\gamma}\,
+                    e^u Y^{-i\gamma}+o(1).
+\]
+If the second coefficient is nonzero, for fixed \(u\) this observation has a circle of subsequential limits. Such real tests exist even with both polar moments zero.
+\end{theorem}
+\begin{proof}
+The \(n=1\) term tends uniformly to \(K(i\gamma)N_s\) by dominated convergence. All other surviving \(n\) exceed \(Y\). For \(|t|\le T\) and \(v\) in the fixed support of the test, \(t+\log n-v>0\) for large \(Y\). Use the positive half of the row exactly and put \(x=t+T\). The contribution per surviving \(n>1\) is
+\begin{equation}
+ e^T n^{-3/2-i\gamma}
+ \int_0^{2T}\!\!e^{-x}b(x)b(2T-x)
+ \int k(v)e^{(1+i\gamma)v}\av{\log n-T+x-v}^{-s}\dd v\dd x . \label{edgeint}
+\end{equation}
+The inner polynomial weight is \(O(h^{-s})\) throughout. Every composite survivor exceeds \(Y^2\); also \(M>Y^2\) for large \(Y\). Dropping all survivors past \(Y^2\), or extending the prime sum past \(M\), costs \(O(e^Th^{-s}/Y)=o(1)\) by the integer tail. The continuum term is \(O(e^T M^{-1/2})=o(1)\) by the same positive-half row formula with \(k_0\). Primes above \(Yh^4\) contribute \(O(e^Th^{-s}(Yh^4)^{-1/2})=O(h^{-1})\).
+
+On \(Y<p\le Yh^4\), \(0\le x\le4\log h\), the weight in \eqref{edgeint} is \((h/2)^{-s}(1+O(\log h/h))\) uniformly, and \(b(2T-x)=1\). The discarded \(x\) tail costs \(o(1)\) by exponential decay. For the error in replacing the weight, Chebyshev and partial summation give \(\sum_{p>Y}p^{-3/2}\ll Y^{-1/2}/h\). Finally the prime number theorem and partial summation give, for fixed \(\gamma\),
+\[
+ \sum_{p>Y}p^{-3/2-i\gamma}
+ =\frac{Y^{-1/2-i\gamma}}{(1/2+i\gamma)h}
+       +o(Y^{-1/2}/h).
+\]
+Indeed, replace \(\pi(x)\) by \(\int_2^x\dd v/\log v\) in partial summation. The boundary and integrated errors are \(o(Y^{-1/2}/h)\) by the prime number theorem \cite{pnt}. In the resulting integral put \(x=Ye^v\) and use dominated convergence on \(e^{-(1/2+i\gamma)v}h/(h+v)\). Substitution in \eqref{edgeint} yields the stated coefficient. Along integer \(Y\) the phases \(Y^{-i\gamma}\) approach every point of the unit circle, by rounding an appropriate exponential sequence. To arrange both polar zeros take \(k_0=(\partial-1/2)g\) with a nonnegative bump \(g\) supported sufficiently near zero; its transform at the two specified nonreal sites is nonzero.
+\end{proof}
+
+In particular the masked observation can survive on the genuine arithmetic operator, while for sufficiently large \(D\) the ungated moment \(\ell_{i\gamma}(B_M r)\) tends to zero by Lemma~\ref{scalar}. Theorems~\ref{outer} and \ref{edge} leave an interval of aperture sizes between the proved regimes. The inverse-log taper in \(X\) is one sufficient choice; no optimality of the aperture in Theorem~\ref{outer} is asserted.
+
+\section*{Relation to the trace-formula problem}
+The two-mask estimate controls the error of a specific replacement in the native flat and polynomial metrics. Its limiting multiplier generally has nonzero values on the real frequency axis, and Lemma~\ref{theta} identifies its convolution kernel as a polar-free theta column. Projection in \(X\) annihilates the limiting operator exactly before the spatial mask. After that mask, Theorem~\ref{outer} gives exponential decay. Upstream issue \#5571 still requires a signed identity comparing the intrinsic local polar-free trace, the global wide projection and the polar or gate-removal terms on a shared path \cite{gap,local,ledger}. The estimates act in specified Hilbert metrics and involve the auxiliary arithmetic operator, leaving that signed identity to be established. The edge formula gives an explicit term against which a proposed cancellation can be tested.
+
+\begin{thebibliography}{99}\small
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/25.11.iii}{\S25.11(iii), Euler--Maclaurin representations}.
+\bibitem{pnt} J. Avigad, K. Donnelly, D. Gray and P. Raff, \emph{A formally verified proof of the prime number theorem}, ACM Trans. Comput. Logic 9 (2007), article 2. \href{https://arxiv.org/abs/cs/0509025}{arXiv:cs/0509025}.
+\bibitem{hardy} G. H. Hardy, \emph{Sur les z\'eros de la fonction \(\zeta(s)\) de Riemann}, C. R. Acad. Sci. Paris 158 (1914), 1012--1014.
+\bibitem{gap} Riemann--Masullo project, \href{https://github.com/mccorvie/riemann-masullo/issues/5571}{issue \#5571}, Theorem 12.5.1.1, pp.~519--520.
+\bibitem{simon} B. Simon, \emph{Trace Ideals and Their Applications}, 2nd ed., AMS, 2005, Ch.~4. \href{https://doi.org/10.1090/surv/120}{DOI 10.1090/surv/120}.
+\bibitem{fe} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/25.4}{\S25.4, reflection formulas for the Riemann zeta function}.
+\bibitem{ratio} Riemann--Masullo project, \href{https://github.com/mccorvie/riemann-masullo/blob/ac4d0aebe8d5e7e30ec1129e1c8c1f22981d7594/RiemannMasullo/Ch03_IdelicZeta/Sec3b.lean#L5585}{local functional-equation factor}, equation (3.3.1.32), p.~136.
+\bibitem{flat} Riemann--Masullo project, \href{https://github.com/mccorvie/riemann-masullo/blob/64d9855b821c6fe12ee1f357aeaca040637effbd/RiemannMasullo/Ch12_TraceGeometric/Sec4_ActualFlatFactorization.lean}{selected-type flat factorization}, revision \texttt{64d9855}.
+\bibitem{bv} M. Meyries and M. Veraar, \emph{Pointwise multiplication on vector-valued function spaces with power weights}, J. Fourier Anal. Appl. 21 (2015), 95--136. \href{https://arxiv.org/abs/1311.7404}{arXiv:1311.7404}.
+\bibitem{phase} Riemann--Masullo project, \href{https://github.com/mccorvie/riemann-masullo/blob/64d9855b821c6fe12ee1f357aeaca040637effbd/RiemannMasullo/Ch12_TraceGeometric/Sec4_ReflectedPhaseDecay.lean}{reflected phase and local factor ratios}, revision \texttt{64d9855}.
+\bibitem{radii} Riemann--Masullo project, \href{https://github.com/mccorvie/riemann-masullo/blob/64d9855b821c6fe12ee1f357aeaca040637effbd/RiemannMasullo/Ch12_TraceGeometric/Sec4_CofinalCompressedTraceSharpLimit.lean}{square-root radius laws and physical factor order}, revision \texttt{64d9855}.
+\bibitem{local} Riemann--Masullo project, \href{https://github.com/mccorvie/riemann-masullo/pull/7884}{PR \#7884}, positive-order local trace construction, reviewed at \texttt{64d9855}.
+\bibitem{ledger} \href{https://github.com/phi9t/riemann-masullo/blob/adbadb0f6ac7ae7a93ba3599e904aa26f9b28c92/research/gated-right-wing/GateLedger.md}{Finite two-gate ledger}, companion research note, revision \texttt{adbadb0}.
+\end{thebibliography}
+\end{document}
