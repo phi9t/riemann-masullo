@@ -47,7 +47,7 @@ The supremum is over complete unit blocks, and it is enough to establish this al
 
 ## The signed estimate on one primorial
 
-Let $C_{b,y}$ be the calibrated finite input and $Z_b<Y_b$ the two reflected prime cutoffs of [two-stage recovery](signed-comparison/TwoStagePrimeRecovery.md). The physical masks and arithmetic modulus are held fixed within the difference. Put
+Let $C_{b,y}$ be the calibrated finite input and $Z_b<Y_b$ the two reflected prime cutoffs of [two-stage recovery](signed-comparison/TwoStagePrimeRecovery.md). Choose $Y_b=b$ and six calibration equations. Both reflected sets and the arithmetic sieve use only primes through $b$. The physical masks and arithmetic modulus are held fixed within the difference. Put
 $$
  d_b=\int_{I_b}\Re\big(t_{Y_b}(C_{b,y})-t_{Z_b}(C_{b,y})\big)\,d\Gamma_b(y).
 $$
@@ -56,7 +56,7 @@ $$
  \frac1X\sum_{b_0\le b\le X} d_b\ge -C_\epsilon X^\epsilon
  \qquad(\epsilon>0)
 $$
-would exclude the rational exterior zeros by the ordinary-prime criterion. The substantive geometric question is what enforces this sign after averaging. A calibrated vanishing signed local trace can have absolute Gamma mean of order $b^2/(\log b)^{3/2}$, so taking its modulus before averaging loses the cancellation. [Sharp cutoff and absolute mean](signed-comparison/SharpSeamCalibration.md)
+would exclude the rational exterior zeros by the ordinary-prime criterion. The finite observations $d_b$ have both signs in every sufficiently late fixed-ratio interval for some ratio. A pointwise monotonicity argument would therefore fail. The question is what prevents the negative index means from growing as a positive power. A calibrated vanishing signed local trace can have absolute Gamma mean of order $b^2/(\log b)^{3/2}$, so taking its modulus before averaging loses the cancellation. [Sharp cutoff and absolute mean](signed-comparison/SharpSeamCalibration.md)
 
 A second result controls the complete **reconstructed rational real-place** trace on a prime-free fixed interval by $CB^N/(N!)^2$. There the remaining global term includes the exterior spectral subsum and, for the two-ended source-band observation, the exterior projection. These are the specific terms still to compare with the printed trace. [Fixed-interval wall filters](tate-wall/ArchimedeanWallFilter.md)
 
@@ -65,3 +65,9 @@ A second result controls the complete **reconstructed rational real-place** trac
 Use the upstream issue inventory to distinguish dependencies of the targets from additional manuscript claims. Basis lifts and shell weights, positive-width spectral exhaustion, multiplicity assumptions and cross-prime separation each have separate hypotheses. For a refuted printed claim, preserve the counterexample and identify the weaker statement actually used downstream. [Upstream inventory and status changes](https://github.com/mccorvie/riemann-masullo/issues/7349)
 
 A new upstream PR supplies actual data for the shell and local steps for every admissible test and positive half-width. In that PR the remaining comparison for those actual data is equivalent to the exterior-zero cancellation with no extra existence hypothesis. The finite rational observations above provide a way to study a particular signed estimate independently of that equivalence. [Actual page-520 data, upstream PR #7934](https://github.com/mccorvie/riemann-masullo/pull/7934)
+
+## Sampling the full and narrow Hecke resolvents
+
+For a fixed character and strip width, the full and narrow shift-by-two resolvents agree on the Euler half-plane exactly when they agree at the even integers $2,4,6,\ldots$. The written proof also works on any tail of these samples. Both edges of the open strip count as exterior. For the rational compact detector, the full sample is a specific logarithmic derivative of zeta plus an explicit real-place series. Proving equality with the narrow sample using an independent calculation is the remaining requirement. [Even resolvent samples and the arithmetic formula](resolvent-sampling/EvenResolventSamples.md)
+
+For rational zeta, at the real sample $s=2$ all possible exterior contributions have strictly negative real part. The real difference measures their total mass with weight comparable to $(1+\gamma^2)^{-1}$. Proving the matching lower bound for the weighted sum over the critical-line zeros would settle this instance. [Explicit scalar and finite-tolerance bound](resolvent-sampling/EvenResolventSamples.md)
