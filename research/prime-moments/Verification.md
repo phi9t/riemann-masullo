@@ -46,3 +46,35 @@ All three declarations printed exactly the standard axioms `propext`, `Classical
 At fork base `5fbc9db7849ae98a8d3f9375857cb226cdfc50ff`, four groups of 16 Canary workers examined the rational prime estimate, the inverse problem, the completed local trace and the general-field extension. The dispatch and terminal records show **64 distinct runs, 64 completed reports and a peak of 64 live runs**. The model and effort were checked against the execution context of each run. All recorded `gpt-6.2-astra` with `max` reasoning. The SHA-256 digest of the sorted group, assignment and report-digest triples in compact JSON is `eb3fee5dc88503d1cd726ccd29f6b881bce87d63dae8ba5cf0d1f703ea231588`. Three additional session agents checked proofs, prepared derivations and evaluated examples.
 
 Independent checks examined the xi-kernel division at multiple zeros, integer rounding, signed Gauss quadrature, Buchstab jumps at the lower endpoint, the full physical-window upper edge, the Dirichlet versus dual character orientation, and the matched continuum at the principal pole. Review made explicit the exclusion of the Stieltjes atom at zero in the window-inversion matrix, and the opposite signs of the arithmetic and spectral single-zero extraction. The research files sit outside the imports of the seven upstream targets. The project’s dependency and comparator status here were audited from source and the upstream inventory.
+
+## Fixed-prime-budget comparison and real-place filter
+
+For the two-stage result, the following additional executables run on the committed research tree using Python, NumPy, SciPy and mpmath.
+
+```sh
+python research/signed-comparison/check_two_stage_endpoint.py
+python research/signed-comparison/check_sharp_seam.py
+python research/signed-comparison/check_common_level_calibration.py
+python research/signed-comparison/check_common_modulus.py
+python research/signed-comparison/check_finite_mobius_transfer.py
+python research/prime-moments/check_compact_prime_intervals.py
+python research/prime-moments/check_gaussian_frequency.py
+python research/tate-wall/check_archimedean_wall_filter.py
+lake env lean research/tate-wall/WallFilter.lean
+```
+
+The two-stage endpoint replay compares the first four left derivatives of the Buchstab series with an independent Stieltjes integral, with maximum difference below $6\times10^{-16}$. The sharp-seam check scans actual prime stages in the transition model. Two quadrature orders agree on the stage and on the small correcting translation. At the two test indices the chosen primes are 28,949 and 90,481. These model computations check factors and signs in the proof. The common-band proof uses analytic independence of the calibration rows. Its matrix check includes exact derivative jumps, and the Möbius replay includes 57 exactly vanishing prime-power samples.
+
+On the ordinary-prime side the two orders of integration for the compact interval filters agree within $1.9\times10^{-64}$. For the Gaussian frequency test, independent evaluations of a finite signed prime sum agree to relative error below $6\times10^{-48}$. The real-place check includes 114 rational root substitutions and a physical orbital integral compared with its Mellin evaluation. All six finite-filter declarations in WallFilter.lean passed Lean 4.36.0 with the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The analytic trace comparisons and prime estimates are written proofs. [Window and prime-interval proofs](CompactZeroFilter.md) · [Two-stage trace recovery](../signed-comparison/TwoStagePrimeRecovery.md) · [Real-place proof and scope](../tate-wall/ArchimedeanWallFilter.md)
+
+The follow-up wave used fork base `f5ad6d000f3a917f515fd88e6e7f7abb6961546b`. Five groups of sixteen produced **80 distinct terminal reports, with 80 runs active at peak**. A replay compared the launch and terminal records with each thread's stored execution context. Every thread recorded `gpt-6.2-astra` and `max`. The SHA-256 digest of the sorted group, assignment and report-digest triples is `446b084e9f8e38fd29e5692104dfebb6d65884c9f24fb9b4d251cceebde817eb`. Three additional session agents independently reviewed or extended the proofs. Eight numerical programs were also run from a clean Argonaut checkout of the integrated research tree. The research proofs and the zero-detection criteria leave the main-line exterior-zero theorem open.
+
+The last worker supplied an integer-moment uniqueness proof. The generic affine specialization, the fixed-character Hecke theorem and the fixed-width Chapter 12 trace equivalence were then checked in the repository's own types. The concrete replay used the official build for upstream commit `ac4d0aebe8d5e7e30ec1129e1c8c1f22981d7594` (build artifact SHA-256 `be04ffdf2b1834475921705f7f29e1c39ddeb5d0ac758487e31dec41414146ea`). The five public sampling and Hecke declarations printed only `propext`, `Classical.choice` and `Quot.sound`. To replay through Lake, use the following targets.
+
+```sh
+lake build RiemannMasullo.ForMathlib.Analysis.Complex.IntegerResolvent
+lake build RiemannMasullo.Ch12_TraceGeometric.Sec5_EvenResolvent
+python research/resolvent-sampling/check_rational_scalar.py
+```
+
+The additional numerical replay evaluates the one-point rational scalar in two ways and pairs conjugate kernels at ten ordinates. The scalar equality with the full critical-line sum remains the missing arithmetic estimate. [Even samples and the rational scalar](../resolvent-sampling/EvenResolventSamples.md)
