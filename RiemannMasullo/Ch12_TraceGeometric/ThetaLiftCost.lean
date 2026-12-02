@@ -213,6 +213,14 @@ private theorem centeredLogThetaLift_zero_moment (χ : PontryaginDual C𝔽) (τ
   exact ⟨hi, he.trans ((centeredLogThetaLift_homogeneous_mellin χ τ hτ f _).symm.trans
     (centeredLogThetaLift_homogeneous_zero χ τ hτ f hz))⟩
 
+/-- The full log-coordinate Mellin integral of a polar-free adelic source agrees
+with its native global theta Mellin integral after the shift by one half. -/
+theorem centeredLogThetaLift_integral_eq_global (χ : PontryaginDual C𝔽) (τ : ℝ≥0ˣ →ₜ* I𝔽)
+    (hτ : RightInverse τ (ideleNorm F)) (f : adelePolarSubspace F) (z : ℂ) :
+    (∫ t : ℝ, centeredLogThetaLift χ τ f t * Complex.exp (z * (t : ℂ))) =
+      globalThetaMellinIntegral f.val (ideleClassNormTwist χ (z + 1 / 2)) :=
+  (centeredLogThetaLift_mellin_moment χ τ hτ f z).2
+
 /-- The centered log profile of a genuine polar-free theta source has zero full Mellin
 moment at a zero of the continued completed Hecke L-function. -/
 theorem centeredLogThetaLift_integral_eq_zero (χ : PontryaginDual C𝔽) (τ : ℝ≥0ˣ →ₜ* I𝔽)

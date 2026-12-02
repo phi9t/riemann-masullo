@@ -12,7 +12,8 @@ namespace MasulloSourceResolution
 local notation "Cℚ" => IdeleClassGroup (𝓞 ℚ) ℚ
 local notation "Iℚ" => IdeleGroup (𝓞 ℚ) ℚ
 
-private theorem theta_profile_rapid (χ : PontryaginDual Cℚ) (τ : ℝ≥0ˣ →ₜ* Iℚ)
+/-- Native centered profiles are continuous and decay at both ends at every exponential rate. -/
+theorem theta_profile_rapid (χ : PontryaginDual Cℚ) (τ : ℝ≥0ˣ →ₜ* Iℚ)
     (hτ : RightInverse τ (ideleNorm ℚ)) (f : adelePolarSubspace ℚ) :
     Continuous (centeredLogThetaLift χ τ f) ∧ ∀ N : ℕ, ∃ C T : ℝ, 0 < C ∧ 0 < T ∧
       ∀ t : ℝ, T < |t| → ‖centeredLogThetaLift χ τ f t‖ ≤ C * exp (-(N:ℝ)*|t|) := by
