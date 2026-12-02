@@ -1,5 +1,7 @@
 # A source projection discrepancy that survives both physical masks
 
+The [Lean verification record](Verification.md) gives the checked order-three theorem, its precise source spaces, and the remaining obligations for the physical masks.
+
 At polynomial order $s=3$, one fixed compact rational probe gives a positive signed matrix element of the difference of the local and global **source** projections. It persists with the spatial and reflected frequency masks in their physical order and with a growing finite prime set. This is a test of a proposed identification of source ranges in Masullo §12.3. It leaves the remaining columns, signs and polar corrections of the orbital trace to be compared.
 
 Work in the principal radial log chart with $H_0=L^2(\langle t\rangle^s\,dt)$, zero exponential half-width and fixed $s>1$. For a finite set $S$ of rational primes, let $Q$ be their product. Let $Q_R^{\rm loc},Q_R^{\rm glob}$ be the orthogonal projections associated with the *same* additive source annulus $e^{-R}\le |x|\le e^R$ and unit shell at every prime of $S$. They act in $H_0$. The local column of an even annular real-place source $a$ of integral zero is $2e^{t/2}a(e^t)$; its global column sums $e^{t/2}a(ne^t)$ over nonzero integers coprime to $Q$. Here and below the source is allowed complex values. The angular measure is normalized to mass one. [Source definitions and unfolding](SourceResolution.md)

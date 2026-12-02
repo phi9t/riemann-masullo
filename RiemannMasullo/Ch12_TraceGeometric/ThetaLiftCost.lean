@@ -213,6 +213,14 @@ private theorem centeredLogThetaLift_zero_moment (χ : PontryaginDual C𝔽) (τ
   exact ⟨hi, he.trans ((centeredLogThetaLift_homogeneous_mellin χ τ hτ f _).symm.trans
     (centeredLogThetaLift_homogeneous_zero χ τ hτ f hz))⟩
 
+/-- The centered log profile of a genuine polar-free theta source has zero full Mellin
+moment at a zero of the continued completed Hecke L-function. -/
+theorem centeredLogThetaLift_integral_eq_zero (χ : PontryaginDual C𝔽) (τ : ℝ≥0ˣ →ₜ* I𝔽)
+    (hτ : RightInverse τ (ideleNorm F)) (f : adelePolarSubspace F) {z : ℂ}
+    (hz : 0 < meromorphicOrderAt (continuedCompletedHeckeL χ) (z + 1 / 2)) :
+    ∫ t : ℝ, centeredLogThetaLift χ τ f t * Complex.exp (z * (t : ℂ)) = 0 :=
+  (centeredLogThetaLift_zero_moment χ τ hτ f hz).2
+
 private theorem hiddenThetaCost_dual_weight {α β s R : ℝ} (h : 0 < α + β) (hs : 0 ≤ s) (hR : 0 ≤ R) :
     let d := intervalSobolevDensity (-α) α s
     let m (x : ℝ) := Real.exp (2 * β * x) / d x

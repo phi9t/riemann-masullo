@@ -1,5 +1,7 @@
 # Resolving a divided rational theta column at finite source radius
 
+The [Lean verification record](Verification.md) identifies the checked integral and projection estimates and the remaining steps in the full two-sided distance theorem.
+
 Let $R$ be the logarithm of the largest permitted additive source radius. For a fixed zero of order $m$ we give a two-sided estimate for the distance of a divided theta column to the entire space of genuine rational theta columns with sources supported in $|x|\le e^R$. The estimate locates the transition up to $O(1/R)$ in strip width. It refines the integrated $\asymp(\log R)/R$ squared-distance estimate in the [earlier calculation](https://github.com/phi9t/riemann-masullo/blob/08d3cbf778f3d956863a1f5b5b9d28fe2e5d506f/research/common-metric-projection/MellinWall.md). With one common annular source cutoff, we also compute the order and sign of the difference of the global and local source projections on the same probe. A further consequence concerns the regularized projection on the actual wide spectral input. A [compact probe through both physical masks](GatedProbe.md) gives an unconditional application at a critical-line zero.
 
 ## The distance estimate
