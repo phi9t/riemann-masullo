@@ -1,5 +1,9 @@
+module
+
 import RiemannMasullo.Ch12_TraceGeometric.SourceResolution.ZetaProbe
+import RiemannMasullo.Ch12_TraceGeometric.SourceResolution.ThetaEnergy
 import RiemannMasullo.Ch12_TraceGeometric.SourceResolution.GateTransfer
+import RiemannMasullo.Ch12_TraceGeometric.SourceResolution.TruncatedRow
 
 /-! Transitive axiom checks for every public theorem in the source-resolution contribution. -/
 
@@ -94,6 +98,22 @@ import RiemannMasullo.Ch12_TraceGeometric.SourceResolution.GateTransfer
 /-- info: 'MasulloSourceResolution.cofinal_gate_exponent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms MasulloSourceResolution.cofinal_gate_exponent
+
+/-- info: 'MasulloSourceResolution.cubic_native_theta_memLp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MasulloSourceResolution.cubic_native_theta_memLp
+
+/-- info: 'MasulloSourceResolution.thetaSources_eq_image' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MasulloSourceResolution.thetaSources_eq_image
+
+/-- info: 'MasulloSourceResolution.truncatedRow_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MasulloSourceResolution.truncatedRow_eq_zero
+
+/-- info: 'MasulloSourceResolution.truncatedRow_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MasulloSourceResolution.truncatedRow_tendsto
 
 /-- info: 'MasulloSourceResolution.zeta_zero_fixed_probe_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
