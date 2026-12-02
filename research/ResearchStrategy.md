@@ -60,6 +60,10 @@ would exclude the rational exterior zeros by the ordinary-prime criterion. The f
 
 A second result controls the complete **reconstructed rational real-place** trace on a prime-free fixed interval by $CB^N/(N!)^2$. There the remaining global term includes the exterior spectral subsum and, for the two-ended source-band observation, the exterior projection. These are the specific terms still to compare with the printed trace. [Fixed-interval wall filters](tate-wall/ArchimedeanWallFilter.md)
 
+## A signed source projection test with both physical masks
+
+At zero exponential half-width and polynomial order 3, a fixed pole-free compact probe with unit Mellin moment at a known line zero gives a lower bound of $1/2-o(1)$ on one signed matrix element of the local-minus-global source projection. The estimate survives both physical masks on a cofinal growing-prime path. The full orbital trace also has other source directions and polar terms. For a divided theta probe the actual finite global source distance has a matching upper and lower bound that resolves the effect of the multiplicity. [Gated matrix element](theta-source-resolution/GatedProbe.md) · [Multiplicity and common source aperture](theta-source-resolution/SourceResolution.md)
+
 ## Remaining manuscript repairs
 
 Use the upstream issue inventory to distinguish dependencies of the targets from additional manuscript claims. Basis lifts and shell weights, positive-width spectral exhaustion, multiplicity assumptions and cross-prime separation each have separate hypotheses. For a refuted printed claim, preserve the counterexample and identify the weaker statement actually used downstream. [Upstream inventory and status changes](https://github.com/mccorvie/riemann-masullo/issues/7349)
